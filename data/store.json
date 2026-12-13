@@ -1,0 +1,63 @@
+{
+  "users": [
+    {
+      "id": "usr_warisha",
+      "name": "Warisha (Product Eng)",
+      "email": "warisha@ajaia.ai",
+      "role": "Product Engineer"
+    },
+    {
+      "id": "usr_alex",
+      "name": "Alex Rivera",
+      "email": "alex@ajaia.ai",
+      "role": "Design Lead"
+    },
+    {
+      "id": "usr_sam",
+      "name": "Samira Patel",
+      "email": "samira@ajaia.ai",
+      "role": "Engineering Manager"
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc_welcome_spec",
+      "title": "Q4 Internal Productivity Spec",
+      "content": "<h1>Q4 Internal Productivity Spec</h1><p>Welcome to <strong>Ajaia Docs</strong> — a focused, lightweight collaborative editor built for fast team alignment.</p><h2>Core Priorities</h2><ul><li>Ship a clean, structured rich-text editing experience without clutter.</li><li>Support seamless <u>.txt, .md, and .docx</u> ingestion into editable drafts.</li><li>Make document ownership and sharing permissions clear and reliable.</li></ul><p><em>Tip:</em> Switch active accounts in the top-right selector to test shared access and read-only enforcement.</p>",
+      "ownerId": "usr_warisha",
+      "sharedWith": [
+        {
+          "userId": "usr_alex",
+          "access": "edit",
+          "sharedAt": "2026-12-13T15:52:38.817Z"
+        }
+      ],
+      "createdAt": "2026-12-13T15:52:38.817Z",
+      "updatedAt": "2026-12-13T15:52:38.817Z"
+    },
+    {
+      "id": "doc_design_notes",
+      "title": "Design Critique & UX Guardrails",
+      "content": "<h2>Design Critique Notes</h2><p>Key takeaways from reviewing the workspace layout and editor flow:</p><ol><li>Keep toolbar controls focused on high-signal structure (headings, emphasis, lists).</li><li>Separate <strong>My Documents</strong> from <strong>Shared With Me</strong> clearly in the sidebar.</li><li>Display unambiguous save state and permission badges on every document.</li></ol>",
+      "ownerId": "usr_alex",
+      "sharedWith": [
+        {
+          "userId": "usr_warisha",
+          "access": "edit",
+          "sharedAt": "2026-12-13T15:52:38.817Z"
+        }
+      ],
+      "createdAt": "2026-12-13T15:52:38.817Z",
+      "updatedAt": "2026-12-13T15:52:38.817Z"
+    },
+    {
+      "id": "doc_bdfc6f499f18",
+      "title": "Information Security A03",
+      "content": "<p>بالقلو </p><p>علم </p><p>NATIONAL </p><p>SCIENCES </p><p>18 </p><p>الذى </p><p>UNIVERSITYO </p><p>Su </p><p>COMPUTER </p><p><strong>Information Security </strong></p><p><strong>Assignment 03 </strong></p><p><strong><em>INSTRUCTIONS </em></strong></p><p>1. <strong>Late submissions are not accepted</strong>. </p><p>3. This is a <strong>handwritten assignment</strong>. Show all encryption and decryption </p><p>steps clearly. </p><p>4. File Naming Convention: <em>23FXXXX_7A_A</em>#03 </p><p>5. Submit scanned <strong>PDF </strong>on Google Classroom. </p><p>6. Hard copy submission to the instructor is <strong>mandatory</strong>. </p><p>7. Deadline: as specified on GCR </p><p><strong>Q1: The AES \"Logic Lab\" </strong></p><p>You've been hired to audit a new encryption module. The lead developer is obsessed with efficiency but keeps getting the internal steps mixed up. Help him verify the math. </p><p>1. <strong>The Expand-o-Matic: </strong>Determine the total number of <strong>32-bit words </strong>generated in the expanded </p><p>key schedule for: </p><p>(a) AES-128, (b) AES-192, and (c) AES-256. </p><p>2. <strong>The Layer Shuffle: </strong>Take the following state array and perform <strong>Sub Bytes </strong>followed by <strong>Shift </strong></p><p><strong>Rows: </strong></p><p>01 </p><p>23 </p><p>45 </p><p>67 </p><p>89 </p><p>AB </p><p>CD </p><p>EF </p><p>FE DC </p><p>BA </p><p>98 </p><p>76 </p><p>54 </p><p>32 </p><p>10 </p><p>3. <strong>The \"Undo\" Button: </strong>Use your result from Part 2 as input. Perform <strong>Inverse Shift Rows </strong></p><p>followed by <strong>Inverse Sub Bytes</strong>. (Did you get your original array back?) </p><p>4. <strong>The Blender (Mix Columns): </strong>Calculate the <strong>third value </strong>of the product vector for the column </p><p>[d4, bf, 5d, 30] ^T using standard AES Mix Columns constants. </p><p><strong>Q2: The DES \"Secret Agent\" Protocol </strong></p><p>To enter the secret lab, you must encode your own identity using the \"old ways\" of the Data Encryption Standard. </p><p>1. <strong>The Alias: </strong>Take the first 8 characters of your <strong>Full Name </strong>(e.g., \"Abdullah\"). Convert them into </p><p>their <strong>ASCII Hexadecimal </strong>equivalent to form your 64-bit block. </p><p>2. <strong>The IP Shuffle: </strong>Apply the standard <strong>Initial Permutation (IP) </strong>table to your name-block. List </p><p>the resulting 64-bit hex value. </p><p>3. <strong>The Symmetry Trap: </strong>If your name's binary representation was a perfect <strong>Palindrome </strong>(the first 32 bits are a mirror of the last 32), would the output of the Initial Permutation also be a palindrome? </p><p><strong><em>Task: </em>Justify your answer by tracing the specific mapping of Bit 1 and Bit 64 in the IP table</strong>. </p><p><strong>Q3: AES: The \"FLEX\" Security Audit </strong></p><p>To protect the student progress reports in your <strong>FLEX </strong>ERP system, you've implemented AES- 128. However, your junior developer, \"Lazy Larry,\" thinks the standard AES is too \"mathematically aggressive\" and wants to simplify it to save battery life on the school's tablets. </p><p>1<strong>) The \"Shuffled\" State </strong>Larry decides that instead of the standard <strong>Shift Rows</strong>, he wants to perform a \"<strong>Triple Shift\"</strong>-shifting the 2nd row left by 3, the 3rd row left by 2, and the 4th row left by 1. </p><p><strong>The Task: </strong>Using the state array provided in <strong>Q1 </strong>and show the state array after Larry's \"Triple Shift.\" </p><p><strong>2) The Non-Linear Identity Crisis: </strong>Larry argues that the <strong>Sub Bytes </strong>step is just \"fancy bit- swapping\" and suggests replacing the entire S-Box with a simple rule: <em>\"Flip the first and last bit of every byte.\" </em></p><p>Explain to Larry why his \"simple rule\" is a cryptographic disaster. Specifically, identify which property of the original S-Box (Linearity vs. Non-linearity) he just destroyed and why this makes the \"FLEX\" database as easy to open as a screen door in a hurricane. </p><p><strong>3) </strong>In the standard <strong>Final Round (Round 10) </strong>of AES, the <strong>Mix Columns </strong>step is skipped. </p><p>If Larry accidentally <em>included </em>Mix Columns in the final round, would it make the encryption <strong>stronger</strong>, <strong>weaker</strong>, or just <strong>annoyingly different </strong>for the person trying to decrypt it? Justify your answer based on the \"Equivalent Inverse Cipher\" structure mentioned. </p><p><strong>Q4: Secure Messaging Between Two Branch Offices </strong></p><p>Ayesha manages IT security for a company with two branch offices, Lahore and Karachi. The Karachi office generates an RSA key pair for receiving encrypted approval codes. The Lahore office encrypts codes with the public key and sends them over a network that an attacker can observe. The key parameters are <strong>p </strong>= 7, <strong>q </strong>= <strong>13</strong>, and the public exponent is <strong>e = 5</strong>. </p><p><strong>(a) Key parameters </strong></p><p>1. Compute the modulus n and Euler's totient (n) that Ayesha's system will use. </p><p>2. Show that gcd(e, q(n)) = 1 and explain why Ayesha must check this before publishing </p><p>e. </p><p><strong>(b) Private exponent </strong></p><p>Ayesha keeps the private exponent secret. Use the Extended Euclidean Algorithm to find d such that e-d= 1 (mod o(n)). Show every division step and the full back-substitution. Verify your answer. </p><p><strong>(c) Encryption at the Lahore office </strong></p><p>An approval code M = 10 must be sent from Lahore to Karachi. Using the public key (n, e), compute the ciphertext c = M^e mod n by repeated squaring. Show each squaring step. </p><p><strong>(d) Decryption at the Karachi office </strong></p><p>The Karachi server receives c = 82 and decrypts it using the Chinese Remainder Theorem to save processing time: </p><p>— </p><p>1. Compute d mod (p-1) and d mod (q − 1). </p><p>2. Compute M_p = c^(d mod (p-1)) mod p and M_q = c^(d mod (q-1)) mod q. </p><p>3. Combine M_p and M_q to recover M. Show how you find the CRT solution and </p><p>confirm that it equals the approval code. </p><p><strong>(e) Attack by an eavesdropper </strong></p><p>A competitor, Hamza, intercepts the public key n = 91, e = 5, and the ciphertext c = 82 on the network. Show how Hamza can factor n by trial division, compute (n), and derive the same private exponent d. Explain why this attack fails when the company uses primes of 1024 bits each. </p><p><strong>(f) Security weakness </strong></p><p>The Lahore office always sends the same approval code, M = 10, encrypted with the same key. Explain why this is insecure even if the attacker cannot factor n, and what property RSA padding such as OAEP adds to prevent it. </p><p><strong>Q5: The Harbor Lock Code </strong></p><p>At a small harbor, a fishing cooperative keeps its cold-storage warehouse locked with a keypad that accepts one-digit codes. The cooperative's office generates an RSA key pair. The public key (n, e) is installed in the keypad, and the private key stays in a sealed box in the office. The office encrypts each day's code with the public key and sends the ciphertext to the keypad by radio. The parameters are <strong>p = 5, q </strong>= 11, and <strong>e = 3</strong>. </p><p><strong>(a) Key generation </strong></p><p>1. Compute the modulus n and Euler's totient (n). </p><p>2. Use the Extended Euclidean Algorithm to find the private exponent d such that e-d= 1 </p><p>(mod o(n)). Show each division step and the back-substitution. </p><p><strong>(b) Encryption at the office </strong></p><p>Today's code is M = 7. Compute the ciphertext c = M^e mod n, showing each step. </p><p><strong>(c) Decryption at the keypad </strong></p><p>The keypad receives c = 13 and decrypts it using the Chinese Remainder Theorem: </p><p>— </p><p>1. Compute d mod (p-1) and d mod (q − 1). </p><p>2. Compute M_p and M_q. </p><p>3. Combine them to recover M and confirm that it equals 7. </p><p><strong>(d) Attack analysis </strong></p><p>A smuggler who records the radio signal knows n = 55 and e= 3. Explain how the smuggler could recover d, and state why this attack is impractical when p and q are 1024-bit primes. </p><p><strong>Q6: The Lighthouse Key </strong></p><p>Two lighthouse keepers, Mara on Gull Rock and Tomas on Cinder Point, want to agree on a secret key for coded lamp signals across a foggy strait. Smugglers in the area often watch the signals. The keepers agree on public parameters <strong>p = 29 </strong>and g <strong>= 2. </strong>Mara privately picks <strong>a = 5</strong>, and Tomas privately picks <strong>b = 6. </strong>Each keeper flashes their public value across the water, and both then compute a shared key that is used to encode the next night's signals. </p><p><strong>(a) Public values </strong></p><p>1. Compute Mara's public value A = g^a mod p. </p><p>2. Compute Tomas's public value B = g^b mod p. </p><p><strong>(b) Shared key </strong></p><p>1. Tomas computes the shared key as B^a mod p. Show each step. </p><p>2. Mara computes the shared key as A^b mod p. Show each step and confirm that the result </p><p>matches part 1. </p><p><strong>(c) Smuggler's attack </strong></p><p>A smuggler, Eve, records the flashes and captures A = 3 and B = 6. Show how Eve can recover Mara's private key a by listing powers of g modulo p. Then use the recovered value to compute the shared key and confirm that Eve obtains the same key. </p><p><strong>(d) Limitation and defence </strong></p><p>Explain why this attack is practical for p = 29 but infeasible for a 2048-bit prime p. Then name one protocol change that would stop an active attacker from replacing the flashed public values with their own. </p><p><strong>Best of Luck </strong></p>",
+      "ownerId": "usr_warisha",
+      "sharedWith": [],
+      "createdAt": "2026-12-13T16:33:01.620Z",
+      "updatedAt": "2026-12-13T16:33:01.620Z"
+    }
+  ]
+}

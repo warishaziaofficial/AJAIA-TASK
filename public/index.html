@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajaia Docs — Team Document Workspace</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <div class="brand-copy">
+        <h1>Ajaia Docs</h1>
+        <span class="brand-subtitle">Structured Team Workspace</span>
+      </div>
+    </div>
+
+    <div class="topbar-meta">
+      <label class="account-control" for="activeUserSelect">
+        <span class="account-label">Active Account</span>
+        <select id="activeUserSelect" aria-label="Switch active user"></select>
+      </label>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Navigation & Document Library -->
+    <aside class="sidebar" aria-label="Document library">
+      <div class="sidebar-actions">
+        <button id="newDocBtn" type="button" class="btn btn-navy">+ New Document</button>
+        <label class="btn btn-outline-navy" for="fileUploadInput">
+          Import File (.txt, .md, .docx)
+        </label>
+        <input type="file" id="fileUploadInput" accept=".txt,.md,.docx" hidden />
+      </div>
+
+      <p class="library-hint">
+        Supported imports: <strong>.txt</strong>, <strong>.md</strong>, <strong>.docx</strong> (max 5 MB)
+      </p>
+
+      <div class="library-search-wrap">
+        <input
+          type="search"
+          id="docSearchInput"
+          class="library-search"
+          placeholder="Filter documents..."
+          aria-label="Filter documents"
+        />
+      </div>
+
+      <section class="doc-group" aria-labelledby="ownedSectionHeading">
+        <div class="group-header">
+          <span id="ownedSectionHeading">MY DOCUMENTS</span>
+          <span id="ownedCount" class="count-pill">0</span>
+        </div>
+        <ul id="ownedDocList" class="doc-list"></ul>
+      </section>
+
+      <section class="doc-group" aria-labelledby="sharedSectionHeading">
+        <div class="group-header">
+          <span id="sharedSectionHeading">SHARED WITH ME</span>
+          <span id="sharedCount" class="count-pill">0</span>
+        </div>
+        <ul id="sharedDocList" class="doc-list"></ul>
+      </section>
+    </aside>
+
+    <!-- Primary Document Editor -->
+    <section class="editor-stage" aria-label="Document editor">
+      <div id="emptyState" class="empty-state hidden">
+        <h2>No document selected</h2>
+        <p>Create a new document or import a <code>.txt</code>, <code>.md</code>, or <code>.docx</code> file to begin.</p>
+      </div>
+
+      <div id="editorShell" class="editor-shell">
+        <div class="doc-topbar">
+          <div class="doc-title-block">
+            <input
+              type="text"
+              id="docTitleInput"
+              class="doc-title-input"
+              placeholder="Untitled Document"
+              maxlength="160"
+              aria-label="Document title"
+            />
+            <div class="doc-status-row">
+              <span id="ownershipBadge" class="role-badge role-owner">Owner</span>
+              <span id="saveStatus" class="status-text">Saved</span>
+              <span id="wordCountMeta" class="meta-text">0 words</span>
+            </div>
+          </div>
+
+          <div class="doc-actions">
+            <button id="saveNowBtn" type="button" class="btn btn-outline-navy">Save Now</button>
+            <button id="shareModalBtn" type="button" class="btn btn-navy">Share</button>
+            <button id="deleteDocBtn" type="button" class="btn btn-ghost-danger">Delete</button>
+          </div>
+        </div>
+
+        <div id="toolbar" class="format-toolbar" role="toolbar" aria-label="Formatting controls">
+          <button type="button" class="fmt-btn" data-cmd="formatBlock" data-val="H1" title="Heading 1">H1</button>
+          <button type="button" class="fmt-btn" data-cmd="formatBlock" data-val="H2" title="Heading 2">H2</button>
+          <button type="button" class="fmt-btn" data-cmd="formatBlock" data-val="P" title="Body Text">Body</button>
+          <span class="fmt-divider" aria-hidden="true"></span>
+          <button type="button" class="fmt-btn" data-cmd="bold" title="Bold"><strong>B</strong></button>
+          <button type="button" class="fmt-btn" data-cmd="italic" title="Italic"><em>I</em></button>
+          <button type="button" class="fmt-btn" data-cmd="underline" title="Underline"><u>U</u></button>
+          <span class="fmt-divider" aria-hidden="true"></span>
+          <button type="button" class="fmt-btn" data-cmd="insertUnorderedList" title="Bulleted List">&bull; List</button>
+          <button type="button" class="fmt-btn" data-cmd="insertOrderedList" title="Numbered List">1. List</button>
+        </div>
+
+        <div class="canvas-scroll">
+          <div id="pagesStack" class="pages-stack" aria-label="Document pages"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sharing Modal -->
+  <div id="shareModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="shareModalTitle">Share Document</h3>
+        <button id="closeShareModalBtn" type="button" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <p id="shareDocSubtitle" class="modal-desc"></p>
+
+      <form id="shareForm" class="share-form">
+        <select id="shareUserSelect" required aria-label="Select team member"></select>
+        <select id="shareAccessSelect" aria-label="Select access level">
+          <option value="edit">Can edit</option>
+          <option value="view">Can view</option>
+        </select>
+        <button type="submit" class="btn btn-navy">Grant Access</button>
+      </form>
+
+      <div class="access-section">
+        <h4>Collaborators &amp; Access</h4>
+        <ul id="collaboratorsList" class="access-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
